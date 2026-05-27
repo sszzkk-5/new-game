@@ -1,0 +1,4 @@
+# AI アシスタントの一時ファイルやログを除外
+.gemini/
+*.log
+.system_generated/

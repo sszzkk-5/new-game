@@ -1,0 +1,452 @@
+/* ==========================================
+   CSSカスタムプロパティ（魔法テーマのデザインシステム）
+   ========================================== */
+:root {
+    --bg-main: #0B0A12;
+    --bg-card: rgba(22, 20, 38, 0.7);
+    --bg-card-hover: rgba(33, 30, 56, 0.9);
+    --bg-card-disabled: rgba(14, 13, 23, 0.4);
+    
+    --color-primary: #A27BFF; /* マジックパープル */
+    --color-primary-glow: rgba(162, 123, 255, 0.4);
+    
+    --color-secondary: #00F0FF; /* サイバーシアン */
+    --color-secondary-glow: rgba(0, 240, 255, 0.3);
+
+    --color-accent: #FFD700; /* レジェンダリーゴールド */
+    --color-accent-glow: rgba(255, 215, 0, 0.3);
+
+    --color-text-main: #F0EDF9;
+    --color-text-sub: #A8A3C3;
+    --color-text-disabled: #5E5A75;
+
+    --font-fancy: 'Cinzel', Georgia, serif;
+    --font-sans: 'Montserrat', system-ui, -apple-system, sans-serif;
+    
+    --border-glow: 1px solid rgba(162, 123, 255, 0.2);
+    --border-glow-active: 1px solid rgba(162, 123, 255, 0.5);
+}
+
+/* ==========================================
+   リセット & ベーススタイル
+   ========================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-main);
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(31, 27, 54, 0.4) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(13, 37, 56, 0.4) 0%, transparent 40%);
+    background-attachment: fixed;
+    color: var(--color-text-main);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   全体レイアウト
+   ========================================== */
+#game-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+    width: 95%;
+    max-width: 1200px;
+    height: 90vh;
+    min-height: 600px;
+    background: rgba(11, 10, 18, 0.6);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    border: var(--border-glow);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    padding: 2rem;
+    overflow: hidden;
+}
+
+@media (max-width: 900px) {
+    #game-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        height: auto;
+        min-height: 100vh;
+        padding: 1rem;
+        gap: 1rem;
+        overflow-y: auto;
+    }
+}
+
+/* ==========================================
+   左側：メインアクションエリア
+   ========================================== */
+#click-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-right: 1px solid rgba(162, 123, 255, 0.1);
+}
+
+@media (max-width: 900px) {
+    #click-section {
+        border-right: none;
+        border-bottom: 1px solid rgba(162, 123, 255, 0.1);
+        padding-bottom: 2rem;
+    }
+}
+
+header {
+    text-align: center;
+}
+
+.game-title {
+    font-family: var(--font-fancy);
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, #FFF, var(--color-primary), var(--color-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 8px var(--color-primary-glow));
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: var(--color-text-sub);
+    letter-spacing: 1px;
+}
+
+/* ステータス表示 */
+#status-display {
+    display: flex;
+    gap: 1.5rem;
+    width: 100%;
+    justify-content: center;
+    margin: 1.5rem 0;
+}
+
+.stat-box {
+    background: var(--bg-card);
+    border: var(--border-glow);
+    border-radius: 16px;
+    padding: 1rem 2rem;
+    text-align: center;
+    min-width: 180px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.stat-box:hover {
+    border-color: var(--color-secondary);
+    box-shadow: 0 8px 32px 0 var(--color-secondary-glow);
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--color-text-sub);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.stat-value {
+    font-family: var(--font-fancy);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #FFF;
+    text-shadow: 0 0 10px var(--color-primary-glow);
+}
+
+.stat-unit {
+    font-size: 0.8rem;
+    color: var(--color-primary);
+    margin-left: 4px;
+    font-weight: bold;
+}
+
+/* クリスタルエリア */
+#crystal-area {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    min-height: 250px;
+}
+
+#crystal-wrapper {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 神秘的な魔法クリスタル（生成画像を使用） */
+#crystal {
+    width: 180px;
+    height: 180px;
+    background-image: url('magic_crystal.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.1s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.3s ease;
+    user-select: none;
+    filter: drop-shadow(0 0 15px var(--color-primary-glow));
+}
+
+#crystal:hover {
+    transform: scale(1.05);
+    filter: brightness(1.15) drop-shadow(0 0 25px var(--color-primary));
+}
+
+#crystal:active {
+    transform: scale(0.95);
+    filter: brightness(0.85) drop-shadow(0 0 15px var(--color-primary));
+}
+
+/* 定常パルスアニメーション */
+.pulse-animation {
+    animation: crystalPulse 4s infinite ease-in-out;
+}
+
+@keyframes crystalPulse {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        filter: drop-shadow(0 0 15px var(--color-primary-glow));
+    }
+    50% {
+        transform: translateY(-8px) rotate(2deg);
+        filter: drop-shadow(0 0 25px var(--color-primary));
+    }
+}
+
+#click-tip {
+    font-size: 0.8rem;
+    color: var(--color-text-sub);
+    letter-spacing: 1px;
+    animation: blink 2s infinite ease-in-out;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.9; }
+}
+
+/* ==========================================
+   右側：ショップエリア
+   ========================================== */
+#shop-section {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    overflow-y: auto;
+}
+
+/* スクロールバーのカスタマイズ */
+#shop-section::-webkit-scrollbar {
+    width: 6px;
+}
+#shop-section::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+}
+#shop-section::-webkit-scrollbar-thumb {
+    background: rgba(162, 123, 255, 0.3);
+    border-radius: 3px;
+}
+#shop-section::-webkit-scrollbar-thumb:hover {
+    background: rgba(162, 123, 255, 0.5);
+}
+
+.shop-title {
+    font-family: var(--font-fancy);
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid rgba(162, 123, 255, 0.2);
+    padding-bottom: 0.5rem;
+    color: var(--color-primary);
+}
+
+#shop-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* ショップアイテムのボタン */
+.shop-item {
+    display: flex;
+    align-items: center;
+    background: var(--bg-card);
+    border: var(--border-glow);
+    border-radius: 16px;
+    padding: 1rem;
+    color: var(--color-text-main);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    text-align: left;
+    outline: none;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ホバー効果（購入可能な場合） */
+.shop-item:not([disabled]):hover {
+    background: var(--bg-card-hover);
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(162, 123, 255, 0.2);
+}
+
+.shop-item:not([disabled]):active {
+    transform: translateY(0);
+}
+
+/* 無効状態（お金が足りない場合） */
+.shop-item[disabled] {
+    background: var(--bg-card-disabled);
+    border-color: rgba(255, 255, 255, 0.05);
+    color: var(--color-text-disabled);
+    cursor: not-allowed;
+}
+
+.shop-item[disabled] .item-icon {
+    filter: grayscale(1) opacity(0.4);
+}
+
+.shop-item[disabled] .item-name {
+    color: var(--color-text-disabled);
+}
+
+.shop-item[disabled] .item-cost {
+    color: var(--color-text-disabled);
+}
+
+/* 各パーツのレイアウト */
+.item-icon {
+    font-size: 2.2rem;
+    margin-right: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.5rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.shop-item:not([disabled]):hover .item-icon {
+    background: rgba(162, 123, 255, 0.15);
+    transform: scale(1.05) rotate(5deg);
+}
+
+.item-details {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.item-name {
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #FFF;
+    margin-bottom: 0.2rem;
+    transition: color 0.3s;
+}
+
+.shop-item:not([disabled]):hover .item-name {
+    color: var(--color-primary);
+}
+
+.item-desc {
+    font-size: 0.75rem;
+    color: var(--color-text-sub);
+    margin-bottom: 0.4rem;
+}
+
+.item-cost-info {
+    font-size: 0.8rem;
+    color: var(--color-text-sub);
+}
+
+.item-cost {
+    font-family: var(--font-fancy);
+    font-weight: 700;
+    color: var(--color-accent);
+    font-size: 0.95rem;
+}
+
+.item-stats {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 60px;
+}
+
+.item-count {
+    font-family: var(--font-fancy);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.item-mps {
+    font-size: 0.75rem;
+    color: var(--color-secondary);
+    font-weight: 600;
+}
+
+/* 購入可能になった瞬間の微細なフラッシュ用クラス */
+.unlockable-flash {
+    animation: flashGlow 0.8s ease-out;
+}
+
+@keyframes flashGlow {
+    0% { box-shadow: 0 0 0 0 rgba(162, 123, 255, 0.6); }
+    100% { box-shadow: 0 0 15px 10px rgba(162, 123, 255, 0); }
+}
+
+/* ==========================================
+   ダイナミックエフェクト（魔力浮遊パーティクル）
+   ========================================== */
+.mana-particle {
+    position: absolute;
+    pointer-events: none;
+    font-family: var(--font-fancy);
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: #FFF;
+    text-shadow: 
+        0 0 6px var(--color-secondary),
+        0 0 12px var(--color-primary);
+    animation: floatUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    z-index: 10;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(calc(-50% + var(--move-x)), calc(-50% - 80px)) scale(1.2);
+        opacity: 0;
+    }
+}

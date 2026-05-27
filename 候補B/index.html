@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Snake - ネオン・スネーク</title>
+    <!-- Google Fonts: サイバーパンク・近未来感のあるOrbitronと、汎用Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 上部：ヘッダー＆スコアボード -->
+        <header>
+            <h1 class="game-title">NEON SNAKE</h1>
+            <div id="scoreboard">
+                <div class="score-box">
+                    <span class="score-label">SCORE</span>
+                    <span id="current-score" class="score-value">000</span>
+                </div>
+                <div class="score-box">
+                    <span class="score-label">HI-SCORE</span>
+                    <span id="high-score" class="score-value">000</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 中央：メインゲーム画面 -->
+        <main id="game-area">
+            <canvas id="game-board" width="400" height="400"></canvas>
+            
+            <!-- ゲームオーバー時のオーバーレイ -->
+            <div id="game-over-screen" class="overlay hidden">
+                <div class="overlay-content">
+                    <h2 class="overlay-title">SYSTEM FAILURE</h2>
+                    <p class="overlay-desc">スネークの制御コアが破損しました</p>
+                    <div class="final-score-box">
+                        <span>最終スコア: </span><span id="final-score" class="accent-text">0</span>
+                    </div>
+                    <button id="restart-btn">REBOOT SYSTEM</button>
+                </div>
+            </div>
+
+            <!-- スタート前の案内オーバーレイ -->
+            <div id="start-screen" class="overlay">
+                <div class="overlay-content">
+                    <h2 class="overlay-title">NEON SNAKE</h2>
+                    <p class="overlay-desc">コアシステムを起動します</p>
+                    <div class="controls-guide">
+                        <p>PC操作: 矢印キー または W / A / S / D</p>
+                        <p>スマホ操作: 画面下のバーチャルパッド</p>
+                    </div>
+                    <button id="start-btn">SYSTEM INITIALIZE</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- 下部：バーチャルコントローラー（スマホ・タッチ用、PCでもコンソールデザインとして動作） -->
+        <section id="controller-section">
+            <div class="d-pad">
+                <button class="d-btn up" id="ctrl-up" aria-label="Up">▲</button>
+                <div class="d-pad-middle">
+                    <button class="d-btn left" id="ctrl-left" aria-label="Left">◀</button>
+                    <div class="d-pad-center"></div>
+                    <button class="d-btn right" id="ctrl-right" aria-label="Right">▶</button>
+                </div>
+                <button class="d-btn down" id="ctrl-down" aria-label="Down">▼</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

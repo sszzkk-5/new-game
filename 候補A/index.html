@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Clicker - 神秘のクリスタル</title>
+    <!-- Google Fonts: 魔法・幻想的な雰囲気のCinzelと、読みやすいMontserratを採用 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 左側：メインクリックエリア -->
+        <main id="click-section">
+            <header>
+                <h1 class="game-title">MAGIC CLICKER</h1>
+                <p class="subtitle">神秘のクリスタルから魔力を引き出そう</p>
+            </header>
+
+            <div id="status-display">
+                <div class="stat-box">
+                    <span class="stat-label">保有魔力</span>
+                    <span id="mana-count" class="stat-value">0</span>
+                    <span class="stat-unit">MP</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">自動生産量</span>
+                    <span id="mps-count" class="stat-value">0.0</span>
+                    <span class="stat-unit">MP/秒</span>
+                </div>
+            </div>
+
+            <div id="crystal-area">
+                <!-- 魔法クリスタルを配置するコンテナ。JSでクリックエフェクトを飛ばすため相対配置にします -->
+                <div id="crystal-wrapper">
+                    <div id="crystal" class="pulse-animation"></div>
+                </div>
+            </div>
+            
+            <div id="click-tip">クリスタルをクリックして魔力を集める</div>
+        </main>
+
+        <!-- 右側：ショップエリア -->
+        <aside id="shop-section">
+            <h2 class="shop-title">魔導書（アップグレード）</h2>
+            <div id="shop-list">
+                <!-- 見習い魔導士 -->
+                <button class="shop-item" id="buy-apprentice" disabled>
+                    <div class="item-icon">🧙‍♂️</div>
+                    <div class="item-details">
+                        <span class="item-name">見習い魔導士</span>
+                        <span class="item-desc">未熟だが健気に魔力を集めてくれる</span>
+                        <div class="item-cost-info">
+                            コスト: <span class="item-cost" id="cost-apprentice">15</span> MP
+                        </div>
+                    </div>
+                    <div class="item-stats">
+                        <span class="item-count" id="count-apprentice">0</span>
+                        <span class="item-mps">+0.1/秒</span>
+                    </div>
+                </button>
+
+                <!-- 魔法の釜 -->
+                <button class="shop-item" id="buy-cauldron" disabled>
+                    <div class="item-icon">🧪</div>
+                    <div class="item-details">
+                        <span class="item-name">魔法の釜</span>
+                        <span class="item-desc">周囲の魔力を自動で調合し濃縮する</span>
+                        <div class="item-cost-info">
+                            コスト: <span class="item-cost" id="cost-cauldron">100</span> MP
+                        </div>
+                    </div>
+                    <div class="item-stats">
+                        <span class="item-count" id="count-cauldron">0</span>
+                        <span class="item-mps">+1.0/秒</span>
+                    </div>
+                </button>
+
+                <!-- 古代の魔導書 -->
+                <button class="shop-item" id="buy-grimoire" disabled>
+                    <div class="item-icon">📖</div>
+                    <div class="item-details">
+                        <span class="item-name">古代の魔導書</span>
+                        <span class="item-desc">失われた呪文により強力な魔力を引き出す</span>
+                        <div class="item-cost-info">
+                            コスト: <span class="item-cost" id="cost-grimoire">1100</span> MP
+                        </div>
+                    </div>
+                    <div class="item-stats">
+                        <span class="item-count" id="count-grimoire">0</span>
+                        <span class="item-mps">+8.0/秒</span>
+                    </div>
+                </button>
+
+                <!-- 賢者の石 -->
+                <button class="shop-item" id="buy-philosopher" disabled>
+                    <div class="item-icon">💎</div>
+                    <div class="item-details">
+                        <span class="item-name">賢者の石</span>
+                        <span class="item-desc">存在自体が無限の魔力を紡ぎ出す伝説の結晶</span>
+                        <div class="item-cost-info">
+                            コスト: <span class="item-cost" id="cost-philosopher">12000</span> MP
+                        </div>
+                    </div>
+                    <div class="item-stats">
+                        <span class="item-count" id="count-philosopher">0</span>
+                        <span class="item-mps">+47.0/秒</span>
+                    </div>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
